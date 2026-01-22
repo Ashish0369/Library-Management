@@ -1,25 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import useLibrary from "./Hooks/useLibrary";
+import LibraryView from "./components/LibraryView";
+import UserPanel from "./components/UserPanel";
+import "./styles.css";
 
-function App() {
+export default function App() {
+  const { library, user, borrow, returnBook, error } = useLibrary();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <div className="header">
+        <h2>📖 Library Management System</h2>
+        <p>Borrow up to 2 books at a time</p>
+      </div>
+
+      {error && <div className="error">{error}</div>}
+
+      <LibraryView library={library} onBorrow={borrow} />
+      <UserPanel user={user} onReturn={returnBook} />
     </div>
   );
 }
-
-export default App;
